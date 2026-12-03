@@ -11,6 +11,7 @@ from .stock_maturities.service import StockMaturitiesObservations, freshness, se
 from .coverage_planning.service import CoveragePlanningDeskDecision
 from .sourcing_list.contracts import SourcingListBinding
 from .sourcing_list.service import SourcingListReceipts
+from .batch_registry import BatchRegistry
 
 
 
@@ -26,10 +27,15 @@ class NurseryDesk:
         self.features = StockMaturitiesObservations(settings)
         self.decider = CoveragePlanningDeskDecision(settings)
         self.receipts = SourcingListReceipts(settings)
+        self.batch_registry = BatchRegistry(settings)
         self.experiments = None
         self.commands = {'stage': self.catalog.stage, 'publish': self.catalog.publish, 'restore': self.catalog.restore,
                          'lexicon': self.rewrite.update, 'restrictions': self.policies.update,
-                         'observations': self.features.append}
+                         'observations': self.features.append,
+                         'batch-registrations': self.batch_registry.register,
+                         'batch-mappings': self.batch_registry.apply_mappings,
+                         'batch_registrations': self.batch_registry.register,
+                         'batch_mappings': self.batch_registry.apply_mappings}
         self.streams = ['catalog', 'lexicon', 'restrictions', 'observations']
         if self.experiments is not None:
             self.streams.append('experiments')
@@ -142,3 +148,24 @@ class NurseryDesk:
             now = self.clock()
             return self.receipts.feedback(nursery_register_transaction, allocator, supply_sheet_form, now, self._live(nursery_register_transaction, now),
                                           lambda grower_result: self.receipts.recheck(nursery_register_transaction, grower_result, allocator, now, self.catalog, self.policies))
+
+    def batch_quote(self, supply_sheet_form, allocator):
+        """按苗圃实物批次签发补苗报价；批次依据在签发时快照冻结。"""
+        return self.batch_registry.quote(self.ledger, supply_sheet_form, allocator, self.clock)
+
+    def batch_receipt(self, allocator, request_id):
+        """回读批次报价：始终返回签发时的批次依据，不随后续补正/撤回改写。"""
+        return self.batch_registry.read_receipt(self.ledger, allocator, request_id)
+
+    def batch_overview(self, at=None):
+        return self.batch_registry.overview(self.ledger, at)
+
+    def register_batch_documents(self, supply_sheet_form):
+        return self.manage('batch-registrations', supply_sheet_form)
+
+    def apply_batch_mapping(self, supply_sheet_form):
+        return self.manage('batch-mappings', supply_sheet_form)
+
+    # 命名别名：批次报价即“按实物批次的配苗检索”。
+    batch_lookup_quote = batch_quote
+    batch_source_quote = batch_quote

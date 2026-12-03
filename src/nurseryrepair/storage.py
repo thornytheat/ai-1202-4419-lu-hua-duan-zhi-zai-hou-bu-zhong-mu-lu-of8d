@@ -88,6 +88,28 @@ CREATE TABLE IF NOT EXISTS actions (
     PRIMARY KEY(principal, action_id)
 );
 CREATE INDEX IF NOT EXISTS actions_item ON actions(item_id, kind, happened);
+CREATE TABLE IF NOT EXISTS batch_registration (
+    registration_id TEXT PRIMARY KEY,
+    point TEXT NOT NULL,
+    batch_code TEXT NOT NULL,
+    quantity INTEGER NOT NULL,
+    verified_quantity INTEGER NOT NULL,
+    physical_batch TEXT,
+    nursery TEXT,
+    evidence_complete INTEGER NOT NULL,
+    evidence TEXT NOT NULL,
+    sequence INTEGER NOT NULL,
+    received INTEGER NOT NULL,
+    sampled INTEGER NOT NULL,
+    payload TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS batch_registration_code ON batch_registration(batch_code);
+CREATE INDEX IF NOT EXISTS batch_registration_physical ON batch_registration(physical_batch);
+CREATE TABLE IF NOT EXISTS batch_quote_receipts (
+    principal TEXT NOT NULL, request_id TEXT NOT NULL, request_digest TEXT NOT NULL,
+    result TEXT NOT NULL, issued INTEGER NOT NULL,
+    PRIMARY KEY(principal, request_id)
+);
 '''
 
 

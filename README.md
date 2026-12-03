@@ -27,6 +27,20 @@ python3 -m nurseryrepair serve --seed
 
 `--input` 可以读取由 `working_register.json` 的 `query` 对象另存的请求。`load` 接收登记、签发、恢复、词典、限制和观测 JSON。
 
+## 实物批次报价（M8）
+
+补苗询单还可以按苗圃实物批次报价：不同登记点并发补登同一批苗只算一份库存；批号对应关系补正后新报价按补正结果计算，旧报价永久保留签发时的批次依据；撤回对应关系后晚到的旧序号记录不能让关系复活；证据不全的存疑苗量由配苗检索按保守系数决定可报量。
+
+```sh
+PYTHONPATH=src python3 -m nurseryrepair batch-demo
+PYTHONPATH=src python3 -m nurseryrepair --db /tmp/batch.sqlite3 load batch-registrations sample_data/batch_registrations.example.json
+PYTHONPATH=src python3 -m nurseryrepair --db /tmp/batch.sqlite3 load batch-mappings sample_data/batch_mappings.example.json
+PYTHONPATH=src python3 -m nurseryrepair --db /tmp/batch.sqlite3 batch-quote --input sample_data/batch_query.example.json
+PYTHONPATH=src python3 -m nurseryrepair --db /tmp/batch.sqlite3 batch-receipt batch-example-001
+```
+
+`batch-demo` 使用 `sample_data/batch_register.json` 自动按顺序完成补登、并发去重、映射补正、旧回执回读、撤回与晚到记录拦截、证据分层配苗，并输出 21 项自检结果（`failed` 为 0 即全部不变量通过）。HTTP 对应入口为 `POST /api/nursery/batch-quote` 与 `GET /api/nursery/batch-receipt?request_id=…`；登记与映射写入走 `POST /api/admin/batch-registrations`、`POST /api/admin/batch-mappings`（操作员密钥）。字段与语义见 [接口与运行数据](docs/SPEC.md) 的“实物批次、批号对应与批次报价”一节。
+
 ## Compose
 
 ```sh

@@ -1,0 +1,54 @@
+{
+  "rows": [
+    {
+      "registration_id": "batch-reg-a1",
+      "point": "登记点1",
+      "batch_code": "PC-A",
+      "quantity": 40,
+      "verified_quantity": 40,
+      "evidence": [{"kind": "count_sheet", "ref": "EV-A1"}],
+      "sequence": 1,
+      "received": 1780000400
+    },
+    {
+      "registration_id": "batch-reg-a2",
+      "point": "登记点2",
+      "batch_code": "PC-A",
+      "quantity": 40,
+      "verified_quantity": 40,
+      "evidence": [{"kind": "tally_photo", "ref": "EV-A2"}],
+      "sequence": 1,
+      "received": 1780000500
+    },
+    {
+      "registration_id": "batch-reg-b1",
+      "point": "登记点3",
+      "batch_code": "PC-B",
+      "quantity": 32,
+      "verified_quantity": 20,
+      "evidence": ["EV-B1"],
+      "sequence": 1,
+      "received": 1780000600
+    },
+    {
+      "registration_id": "batch-reg-c1",
+      "point": "登记点1",
+      "batch_code": "PC-C",
+      "quantity": 24,
+      "verified_quantity": 24,
+      "evidence_complete": true,
+      "sequence": 1,
+      "received": 1780000700
+    },
+    {
+      "registration_id": "batch-reg-d1",
+      "point": "登记点4",
+      "batch_code": "PC-D",
+      "quantity": 28,
+      "verified_quantity": 28,
+      "evidence_complete": true,
+      "sequence": 1,
+      "received": 1780000800
+    }
+  ]
+}

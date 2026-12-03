@@ -22,5 +22,9 @@
   "shared_history": false,
   "citations": false,
   "collective_amount": true,
-  "measurement_tolerance": 3
+  "measurement_tolerance": 3,
+  "batch_doubtful_ratio": 0.5,
+  "batch_corroboration_boost": 0.1,
+  "batch_doubtful_max_ratio": 0.9,
+  "batch_evidence_rule": "evidence_tier_conservative_v1"
 }

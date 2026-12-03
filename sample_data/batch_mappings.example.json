@@ -1,0 +1,9 @@
+{
+  "effective_at": 1780000200,
+  "changes": [
+    {"operation": "upsert", "sequence": 1, "batch_code": "PC-A", "physical_batch": "PB-A"},
+    {"operation": "upsert", "sequence": 1, "batch_code": "PC-B", "physical_batch": "PB-B"},
+    {"operation": "upsert", "sequence": 1, "batch_code": "PC-C", "physical_batch": "PB-C-OLD"},
+    {"operation": "upsert", "sequence": 1, "batch_code": "PC-D", "physical_batch": "PB-D"}
+  ]
+}

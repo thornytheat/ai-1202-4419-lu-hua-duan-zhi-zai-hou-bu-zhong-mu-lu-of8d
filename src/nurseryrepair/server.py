@@ -40,7 +40,8 @@ class Service(ThreadingHTTPServer):
 
     def routes(self):
         base = ['GET /healthz', 'GET /routes', f'POST {ROOT_ROUTE}', f'GET {ROOT_ROUTE}/receipt?request_id=…',
-                f'POST {ROOT_ROUTE}/feedback', 'GET /api/admin/editions']
+                f'POST {ROOT_ROUTE}/feedback', f'POST {ROOT_ROUTE}/batch-quote',
+                f'GET {ROOT_ROUTE}/batch-receipt?request_id=…', 'GET /api/admin/editions']
         return base + [f'POST /api/admin/{name}' for name in self.desk.commands]
 
 
@@ -104,10 +105,21 @@ class JSONHandler(BaseHTTPRequestHandler):
                 if len(references) != 1:
                     raise Problem('invalid_request_id','missing or repeated receipt identifier',400)
                 return workspace.receipt(origin,references[0])
+            if path == ('api','nursery','batch-receipt'):
+                origin = dashboard.principal(authorization)
+                parameters = parse_qs(parts.query,keep_blank_values=True,max_num_fields=8)
+                references = parameters.get('request_id', [])
+                if len(references) != 1:
+                    raise Problem('invalid_request_id','missing or repeated batch receipt identifier',400)
+                return workspace.batch_receipt(origin,references[0])
         elif path in (('api','nursery'),('api','nursery','feedback')):
             origin = dashboard.principal(authorization)
             issued = self.payload()
             return workspace.feedback(origin,issued) if path[-1]=='feedback' else workspace.search(issued,origin)
+        elif path == ('api','nursery','batch-quote'):
+            origin = dashboard.principal(authorization)
+            issued = self.payload()
+            return workspace.batch_quote(issued, origin)
         raise Problem('route_missing','route not registered',404)
 
 

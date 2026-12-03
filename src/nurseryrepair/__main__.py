@@ -20,6 +20,8 @@ def parser():
     commands = root.add_subparsers(dest='command', required=True)
     demo = commands.add_parser('demo', help='run the local business walkthrough')
     demo.add_argument('--dirty', action='store_true', help='apply a second edition with late and invalid rows')
+    batch_demo = commands.add_parser('batch-demo', help='run the physical-batch registration, mapping and evidence walkthrough')
+    batch_demo.add_argument('--settings', type=Path)
     serve = commands.add_parser('serve', help='run the HTTP JSON service')
     serve.add_argument('--host', default='127.0.0.1')
     serve.add_argument('--port', type=int, default=8000)
@@ -34,11 +36,21 @@ def parser():
     receipt = commands.add_parser('receipt', help='read a decision while its original editions remain valid')
     receipt.add_argument('request_id')
     receipt.add_argument('--actor', default='reader')
+    batch_quote = commands.add_parser('batch-quote', help='quote by physical nursery batches with evidence-aware allocation')
+    batch_quote.add_argument('text', nargs='?')
+    batch_quote.add_argument('--input', type=Path, help='batch inquiry JSON file')
+    batch_quote.add_argument('--request-id')
+    batch_quote.add_argument('--actor', default='reader')
+    batch_receipt = commands.add_parser('batch-receipt', help='read a frozen batch quote by its issuance basis')
+    batch_receipt.add_argument('request_id')
+    batch_receipt.add_argument('--actor', default='reader')
     feedback = commands.add_parser('feedback', help='record an action about a presented result')
     feedback.add_argument('input', type=Path)
     feedback.add_argument('--actor', default='reader')
     upload = commands.add_parser('load', help='apply a versioned operational document')
-    upload.add_argument('operation', choices=('stage', 'publish', 'restore', 'lexicon', 'restrictions', 'observations'))
+    upload.add_argument('operation', choices=('stage', 'publish', 'restore', 'lexicon', 'restrictions',
+                                              'observations', 'batch-registrations', 'batch-mappings',
+                                              'batch_registrations', 'batch_mappings'))
     upload.add_argument('input', type=Path)
     return root
 
@@ -54,6 +66,11 @@ def command(args):
         with TemporaryDirectory(prefix='nurseryrepair-') as home:
             desk = NurseryDesk(Path(home)/'walkthrough.sqlite3', settings)
             return walkthrough(desk, args.dirty)
+    if args.command == 'batch-demo':
+        from .batch_registry.walkthrough import run_batch_walkthrough
+        with TemporaryDirectory(prefix='nursery-batch-') as home:
+            desk = NurseryDesk(Path(home)/'batch-walkthrough.sqlite3', settings)
+            return run_batch_walkthrough(desk)
     desk = NurseryDesk(args.db, settings)
     if args.command == 'serve':
         if args.seed:
@@ -74,10 +91,15 @@ def command(args):
         return desk.editions()
     if args.command == 'receipt':
         return desk.receipt(args.actor, args.request_id)
+    if args.command == 'batch-receipt':
+        return desk.batch_receipt(args.actor, args.request_id)
     if args.command == 'feedback':
         return desk.feedback(args.actor, document(args.input))
     if args.command == 'load':
         return desk.manage(args.operation, document(args.input))
+    if args.command == 'batch-quote':
+        request = document(args.input) if args.input else {'text': args.text, 'request_id': args.request_id}
+        return desk.batch_quote(request, args.actor)
     if args.input:
         request = document(args.input)
     else:

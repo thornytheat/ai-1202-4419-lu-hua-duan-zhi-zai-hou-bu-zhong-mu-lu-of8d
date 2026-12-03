@@ -1,0 +1,162 @@
+{
+  "at": 1780001200,
+  "registrations": {
+    "rows": [
+      {
+        "registration_id": "batch-reg-a1",
+        "point": "登记点1",
+        "batch_code": "PC-A",
+        "quantity": 40,
+        "verified_quantity": 40,
+        "evidence": [{"kind": "count_sheet", "ref": "EV-A1"}],
+        "sequence": 1,
+        "received": 1780000400
+      },
+      {
+        "registration_id": "batch-reg-a2",
+        "point": "登记点2",
+        "batch_code": "PC-A",
+        "quantity": 40,
+        "verified_quantity": 40,
+        "evidence": [{"kind": "tally_photo", "ref": "EV-A2"}],
+        "sequence": 1,
+        "received": 1780000500
+      },
+      {
+        "registration_id": "batch-reg-b1",
+        "point": "登记点3",
+        "batch_code": "PC-B",
+        "quantity": 32,
+        "verified_quantity": 20,
+        "evidence": ["EV-B1"],
+        "sequence": 1,
+        "received": 1780000600
+      },
+      {
+        "registration_id": "batch-reg-c1",
+        "point": "登记点1",
+        "batch_code": "PC-C",
+        "quantity": 24,
+        "verified_quantity": 24,
+        "evidence_complete": true,
+        "sequence": 1,
+        "received": 1780000700
+      },
+      {
+        "registration_id": "batch-reg-d1",
+        "point": "登记点4",
+        "batch_code": "PC-D",
+        "quantity": 28,
+        "verified_quantity": 28,
+        "evidence_complete": true,
+        "sequence": 1,
+        "received": 1780000800
+      }
+    ]
+  },
+  "concurrent_a": {
+    "rows": [
+      {
+        "registration_id": "batch-reg-e1",
+        "point": "登记点1",
+        "batch_code": "PC-E",
+        "quantity": 36,
+        "verified_quantity": 36,
+        "evidence_complete": true,
+        "sequence": 1,
+        "received": 1780000900
+      }
+    ]
+  },
+  "concurrent_b": {
+    "rows": [
+      {
+        "registration_id": "batch-reg-e2",
+        "point": "登记点2",
+        "batch_code": "PC-E",
+        "quantity": 36,
+        "verified_quantity": 36,
+        "evidence_complete": true,
+        "sequence": 1,
+        "received": 1780000910
+      }
+    ]
+  },
+  "mapping_initial": {
+    "effective_at": 1780000200,
+    "changes": [
+      {"operation": "upsert", "sequence": 1, "batch_code": "PC-A", "physical_batch": "PB-A"},
+      {"operation": "upsert", "sequence": 1, "batch_code": "PC-B", "physical_batch": "PB-B"},
+      {"operation": "upsert", "sequence": 1, "batch_code": "PC-C", "physical_batch": "PB-C-OLD"},
+      {"operation": "upsert", "sequence": 1, "batch_code": "PC-D", "physical_batch": "PB-D"},
+      {"operation": "upsert", "sequence": 1, "batch_code": "PC-E", "physical_batch": "PB-E"}
+    ]
+  },
+  "quote_old": {
+    "request_id": "batch-old-basis",
+    "subject": "batch-walkthrough",
+    "text": "补植行道树",
+    "at": 1780001000,
+    "amount": 115,
+    "limit": 8
+  },
+  "mapping_correction": {
+    "expected_generation": 1,
+    "effective_at": 1780001100,
+    "changes": [
+      {"operation": "upsert", "sequence": 2, "batch_code": "PC-C", "physical_batch": "PB-C-NEW", "reason": "补正批号对应关系"}
+    ]
+  },
+  "quote_corrected": {
+    "request_id": "batch-corrected",
+    "subject": "batch-walkthrough",
+    "text": "补植行道树",
+    "at": 1780001200,
+    "amount": 115,
+    "limit": 8
+  },
+  "mapping_withdrawal": {
+    "expected_generation": 2,
+    "effective_at": 1780001300,
+    "changes": [
+      {"operation": "withdraw", "sequence": 3, "batch_code": "PC-D", "reason": "苗圃撤回批号对应关系"}
+    ]
+  },
+  "late_mapping": {
+    "expected_generation": 3,
+    "effective_at": 1780001400,
+    "changes": [
+      {"operation": "upsert", "sequence": 1, "batch_code": "PC-D", "physical_batch": "PB-D", "reason": "撤回后晚到的旧对应记录"}
+    ]
+  },
+  "late_registration": {
+    "rows": [
+      {
+        "registration_id": "batch-reg-d-late",
+        "point": "登记点9",
+        "batch_code": "PC-D",
+        "quantity": 28,
+        "verified_quantity": 28,
+        "evidence_complete": true,
+        "sequence": 1,
+        "received": 1780001500
+      }
+    ]
+  },
+  "quote_after_withdrawal": {
+    "request_id": "batch-after-withdraw",
+    "subject": "batch-walkthrough",
+    "text": "补植行道树",
+    "at": 1780001600,
+    "amount": 115,
+    "limit": 8
+  },
+  "quote_concurrent": {
+    "request_id": "batch-concurrent-check",
+    "subject": "batch-walkthrough",
+    "text": "补植行道树",
+    "at": 1780001600,
+    "amount": 200,
+    "limit": 8
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "request_id": "batch-example-001",
+  "subject": "sample-reader",
+  "text": "补植行道树",
+  "at": 1780001000,
+  "amount": 115,
+  "limit": 8
+}

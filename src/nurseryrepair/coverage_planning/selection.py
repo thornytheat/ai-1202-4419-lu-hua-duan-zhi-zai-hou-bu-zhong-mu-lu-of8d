@@ -96,3 +96,14 @@ def explain(plan, seedling_candidates, view):
     trays = sum(int(item.feature.value) for item in seedling_candidates)
     return {'can_ship_by_nursery':supply_sheet_chosen,'maximum_stock_before_source_constraints':trays,
             'coverage_share':sum(supply_sheet_chosen.values())/view.demand.amount}
+
+
+# 实物批次的证据分层配苗裁决（M8）与本模块的候选编排同属“配苗检索”裁决层，
+# 在此重新导出，方便按 coverage_planning.selection 的既有导入习惯调用。
+from .batch_allocation import (  # noqa: E402
+    BatchOfferDecision, BatchOfferLine, BatchSupply, batch_risk_decision,
+    classify_evidence, decide_batch_offers)
+
+__all__ = ['ordered', 'allocate', 'placed', 'diversify', 'plan', 'decide', 'grouped_cover',
+           'explain', 'BatchSupply', 'BatchOfferLine', 'BatchOfferDecision',
+           'decide_batch_offers', 'batch_risk_decision', 'classify_evidence']
