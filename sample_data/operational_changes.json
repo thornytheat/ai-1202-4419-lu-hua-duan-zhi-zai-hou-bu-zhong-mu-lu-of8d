@@ -1,0 +1,242 @@
+{
+  "catalog": {
+    "draft": "late-feed",
+    "expected_generation": 1,
+    "changes": [
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "nursery-new",
+        "title": "绿化补种雨后补货",
+        "detail": "新苗入场后，分组调整供应株数。",
+        "source": "登记点5",
+        "district": "南区",
+        "category": "育苗方式乙",
+        "partner": "compatible-primer",
+        "tags": [
+          "绿化补种",
+          "灾后绿化"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000048,
+        "closes": 2051193840,
+        "capacity": 8,
+        "units": 4.0,
+        "fallback": 4,
+        "quality": 0.95,
+        "flags": []
+      },
+      {
+        "identifier": "nursery-training",
+        "operation": "withdraw",
+        "sequence": 2
+      },
+      {
+        "operation": "upsert",
+        "sequence": 0,
+        "identifier": "nursery-west",
+        "title": "绿化补种备用苗床",
+        "detail": "备用苗床仅接受连续时段的少量补植请求。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "育苗方式甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "绿化补种",
+          "灾后绿化"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 5,
+        "units": 4.0,
+        "fallback": 4,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "nursery-west",
+        "title": "绿化补种备用苗床",
+        "detail": "备用苗床仅接受连续时段的少量补植请求。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "育苗方式甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "绿化补种",
+          "灾后绿化"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 8,
+        "units": 4.0,
+        "fallback": 4,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "nursery-west",
+        "title": "绿化补种备用苗床",
+        "detail": "备用苗床仅接受连续时段的少量补植请求。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "育苗方式甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "绿化补种",
+          "灾后绿化"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 9,
+        "units": 4.0,
+        "fallback": 4,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "nursery-empty",
+        "title": "绿化补种西坡苗圃",
+        "detail": "苗木按树夹大小分批，裸根状态需要随车确认。",
+        "source": "登记点2",
+        "district": "中区",
+        "category": "育苗方式乙",
+        "partner": "compatible-primer",
+        "tags": [
+          "绿化补种",
+          "灾后绿化"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000012,
+        "closes": 1780000000,
+        "capacity": 7,
+        "units": 4.0,
+        "fallback": 4,
+        "quality": 0.83,
+        "flags": []
+      }
+    ]
+  },
+  "publication": {
+    "draft": "late-feed",
+    "effective_at": 1780000600
+  },
+  "lexicon": {
+    "expected_generation": 1,
+    "effective_at": 1780000600,
+    "entries": [
+      {
+        "source": "补植行道树",
+        "target": "",
+        "priority": 40
+      },
+      {
+        "source": "补植行道树",
+        "target": "绿化补种",
+        "priority": 23
+      },
+      {
+        "source": "灾后绿化",
+        "target": "绿化补种",
+        "priority": 12
+      }
+    ]
+  },
+  "policy": {
+    "expected_generation": 1,
+    "effective_at": 1780000600,
+    "rules": [
+      {
+        "kind": "suspend",
+        "selector": "identifier",
+        "subject": "nursery-north",
+        "opens": 1780000600,
+        "closes": 2051193600,
+        "reason": "nursery_issued_hold"
+      }
+    ]
+  },
+  "observations": {
+    "expected_generation": 1,
+    "effective_at": 1780000600,
+    "rows": [
+      {
+        "identifier": "nursery-new",
+        "field": "available",
+        "sampled": 1780000590,
+        "received": 1780000615,
+        "schema": 2,
+        "unit": "unit",
+        "value": 8,
+        "origin": "registered"
+      },
+      {
+        "identifier": "nursery-central",
+        "field": "available",
+        "sampled": 1780000598,
+        "received": 1780000623,
+        "schema": 4,
+        "unit": "tray",
+        "value": 0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "nursery-west",
+        "field": "available",
+        "sampled": 1780000900,
+        "received": 1780000925,
+        "schema": 2,
+        "unit": "unit",
+        "value": 0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "nursery-west",
+        "field": "available",
+        "sampled": 1780000612,
+        "received": 1780000608,
+        "schema": 2,
+        "unit": "unit",
+        "value": 20,
+        "origin": "registered"
+      },
+      {
+        "identifier": "nursery-west",
+        "field": "unmapped_metric",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "unit",
+        "value": 1,
+        "origin": "registered"
+      }
+    ]
+  },
+  "query": {
+    "request_id": "after-feed",
+    "subject": "sample-reader",
+    "text": "补植行道树",
+    "at": 1780000680,
+    "amount": 9,
+    "units": 4.0,
+    "limit": 4
+  }
+}

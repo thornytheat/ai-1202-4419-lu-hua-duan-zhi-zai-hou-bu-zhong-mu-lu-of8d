@@ -1,0 +1,185 @@
+{
+  "catalog": {
+    "draft": "morning-register",
+    "expected_generation": 0,
+    "changes": [
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "nursery-north",
+        "title": "绿化补种近郊苗圃",
+        "detail": "以绿地栽植空间及自然土湿度确定出苗数量。",
+        "source": "登记点1",
+        "district": "北区",
+        "category": "育苗方式甲",
+        "partner": "compatible-primer",
+        "tags": [
+          "绿化补种",
+          "灾后绿化"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000000,
+        "closes": 2051193600,
+        "capacity": 5,
+        "units": 4.0,
+        "fallback": 4,
+        "quality": 0.92,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "nursery-central",
+        "title": "绿化补种西坡苗圃",
+        "detail": "苗木按树夹大小分批，裸根状态需要随车确认。",
+        "source": "登记点2",
+        "district": "中区",
+        "category": "育苗方式乙",
+        "partner": "compatible-primer",
+        "tags": [
+          "绿化补种",
+          "灾后绿化"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000012,
+        "closes": 2051193660,
+        "capacity": 7,
+        "units": 4.0,
+        "fallback": 4,
+        "quality": 0.83,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "nursery-west",
+        "title": "绿化补种备用苗床",
+        "detail": "备用苗床仅接受连续时段的少量补植请求。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "育苗方式甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "绿化补种",
+          "灾后绿化"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 5,
+        "units": 4.0,
+        "fallback": 4,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "nursery-training",
+        "title": "绿化补种待检疫批",
+        "detail": "跨区苗木未完成检疫，不进入供货表。",
+        "source": "登记点4",
+        "district": "东区",
+        "category": "育苗方式丙",
+        "partner": "specialty-layer",
+        "tags": [
+          "绿化补种",
+          "灾后绿化"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000036,
+        "closes": 2051193780,
+        "capacity": 2,
+        "units": 4.0,
+        "fallback": 4,
+        "quality": 0.42,
+        "flags": [
+          "quarantine"
+        ]
+      }
+    ]
+  },
+  "publication": {
+    "draft": "morning-register",
+    "effective_at": 1780000000
+  },
+  "lexicon": {
+    "expected_generation": 0,
+    "effective_at": 1780000000,
+    "entries": [
+      {
+        "source": "补植行道树",
+        "target": "绿化补种",
+        "priority": 20
+      }
+    ]
+  },
+  "policy": {
+    "expected_generation": 0,
+    "effective_at": 1780000000,
+    "rules": []
+  },
+  "observations": {
+    "expected_generation": 0,
+    "effective_at": 1780000000,
+    "rows": [
+      {
+        "identifier": "nursery-north",
+        "field": "available",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "unit",
+        "value": 5.0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "nursery-central",
+        "field": "available",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 1,
+        "unit": "tray",
+        "value": 2.0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "nursery-west",
+        "field": "available",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "unit",
+        "value": 4.0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "nursery-training",
+        "field": "available",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "unit",
+        "value": 12.0,
+        "origin": "registered"
+      }
+    ]
+  },
+  "query": {
+    "request_id": "first-look",
+    "subject": "sample-reader",
+    "text": "补植行道树",
+    "at": 1780000400,
+    "amount": 9,
+    "units": 4.0,
+    "limit": 4
+  }
+}
